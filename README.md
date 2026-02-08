@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ai-chat-app
 
-## Getting Started
+Next.js（App Router）を使って作成している、学習用の簡易AIチャットアプリです。  
+フロントエンドとバックエンド（APIルート）を分けた構成に慣れることを目的として開発しています。
 
-First, run the development server:
+現時点では完成形ではなく、  
+設計や実装を試しながら段階的に機能を追加・改善していく予定です。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 使用技術
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js（App Router）
+- React
+- TypeScript
+- fetch API
+- API Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 現在できること
 
-To learn more about Next.js, take a look at the following resources:
+- 入力フォームから質問を送信
+- フロントエンドから API（`/api/ask`）へ POST リクエストを送信
+- サーバー側でリクエストを受け取り、固定のレスポンスを返却
+- 通信中はローディング表示を行い、入力を無効化
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+※ 現在は外部AI APIとは接続しておらず、  
+API Routes を使った **疑似的なAPI通信** を実装しています。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 構成について
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- UI部分はコンポーネント単位で分割
+  - 入力用コンポーネント
+  - 回答表示用コンポーネント
+- APIのレスポンスは TypeScript の型で管理
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+フロントエンドとバックエンドの責務を分けることを意識しています。
+
+---
+
+## API仕様（現時点）
+
+### POST `/api/ask`
+
+**Request Body**
+```json
+{
+  "question": "質問内容"
+}
